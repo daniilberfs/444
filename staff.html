@@ -44,50 +44,13 @@
             <button class="btn btn-primary" onclick="filterStaff('all')">Показать всех</button>
             <button class="btn btn-secondary" onclick="filterStaff('command')">Командование</button>
             <button class="btn btn-secondary" onclick="filterStaff('uc')">Учебный центр</button>
+            <button class="btn btn-secondary" onclick="filterStaff('patrol')">Патрульная служба</button>
         </div>
     </section>
 
     <section class="container">
-        <div class="staff-grid">
-            <div class="staff-card" data-department="command">
-                <div class="staff-avatar">АБ</div>
-                <div class="staff-name">Алексей Байкалов</div>
-                <div class="staff-rank">Майор</div>
-                <div class="staff-callsign">Позывной «Анвар»</div>
-                <p style="margin-top: 1rem; opacity: 0.8;">Командир ВП</p>
-            </div>
-            
-            <div class="staff-card" data-department="command">
-                <div class="staff-avatar">ТП</div>
-                <div class="staff-name">Тесс Пеарл</div>
-                <div class="staff-rank">Майор</div>
-                <div class="staff-callsign">Позывной «Юстиция»</div>
-                <p style="margin-top: 1rem; opacity: 0.8;">Зам.ком. ВП</p>
-            </div>
-            
-            <div class="staff-card" data-department="uc">
-                <div class="staff-avatar">СГ</div>
-                <div class="staff-name">Станислав Гетман</div>
-                <div class="staff-rank">Капитан</div>
-                <div class="staff-callsign">Позывной «Рать»</div>
-                <p style="margin-top: 1rem; opacity: 0.8;">Начальник УЦ</p>
-            </div>
-            
-            <div class="staff-card" data-department="uc">
-                <div class="staff-avatar">МЛ</div>
-                <div class="staff-name">Макс Лабанов</div>
-                <div class="staff-rank">Старший Лейтенант</div>
-                <div class="staff-callsign">Позывной «Надзиратель»</div>
-                <p style="margin-top: 1rem; opacity: 0.8;">Инструктор УЦ</p>
-            </div>
-            
-            <div class="staff-card" data-department="uc">
-                <div class="staff-avatar">ПЛ</div>
-                <div class="staff-name">Павел Лисов</div>
-                <div class="staff-rank">Старший прапорщик</div>
-                <div class="staff-callsign">Позывной «Оса»</div>
-                <p style="margin-top: 1rem; opacity: 0.8;">Инструктор</p>
-            </div>
+        <div class="staff-grid" id="staffGrid">
+            <!-- Сотрудники будут загружены динамически -->
         </div>
     </section>
 
@@ -123,5 +86,60 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script>
+        // Загрузка сотрудников из API
+        let allStaff = [];
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                const response = await fetch('/api/staff');
+                allStaff = await response.json();
+                renderStaff(allStaff);
+            } catch (error) {
+                console.error('Ошибка загрузки сотрудников:', error);
+                // Загружаем статических сотрудников если API недоступен
+                loadDefaultStaff();
+            }
+        });
+        
+        function renderStaff(staff) {
+            const staffGrid = document.getElementById('staffGrid');
+            
+            if (staff.length === 0) {
+                staffGrid.innerHTML = '<p style="text-align: center; opacity: 0.7;">Сотрудников пока нет</p>';
+                return;
+            }
+            
+            staffGrid.innerHTML = staff.map(item => `
+                <div class="staff-card" data-department="${item.department}">
+                    <div class="staff-avatar">${item.name.split(' ').map(n => n[0]).join('')}</div>
+                    <div class="staff-name">${item.name}</div>
+                    <div class="staff-rank">${item.rank}</div>
+                    <div class="staff-callsign">Позывной «${item.callsign}»</div>
+                    <p style="margin-top: 1rem; opacity: 0.8;">${item.position}</p>
+                </div>
+            `).join('');
+        }
+        
+        function loadDefaultStaff() {
+            allStaff = [
+                { name: 'Алексей Байкалов', rank: 'Майор', callsign: 'Анвар', position: 'Командир ВП', department: 'command' },
+                { name: 'Тесс Пеарл', rank: 'Майор', callsign: 'Юстиция', position: 'Зам.ком. ВП', department: 'command' },
+                { name: 'Станислав Гетман', rank: 'Капитан', callsign: 'Рать', position: 'Начальник УЦ', department: 'uc' },
+                { name: 'Макс Лабанов', rank: 'Старший Лейтенант', callsign: 'Надзиратель', position: 'Инструктор УЦ', department: 'uc' },
+                { name: 'Павел Лисов', rank: 'Старший прапорщик', callsign: 'Оса', position: 'Инструктор', department: 'uc' }
+            ];
+            renderStaff(allStaff);
+        }
+        
+        function filterStaff(department) {
+            if (department === 'all') {
+                renderStaff(allStaff);
+            } else {
+                const filtered = allStaff.filter(s => s.department === department);
+                renderStaff(filtered);
+            }
+        }
+    </script>
 </body>
 </html>
