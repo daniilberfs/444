@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Набор в военную полицию | Amazinh RP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">⚔️ Военная полиция</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="staff.html">Состав</a></li>
+                <li><a href="rules.html">Устав</a></li>
+                <li><a href="laws.html">Законы</a></li>
+                <li><a href="recruitment.html">Набор</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh;">
+        <div class="hero-content container">
+            <h1>Набор в военную полицию</h1>
+            <p>Пройди путь от курсанта академии до сотрудника патрульной службы.</p>
+            <div style="margin-top: 2rem; padding: 1rem 2rem; background: rgba(76, 175, 80, 0.2); border: 2px solid #4CAF50; border-radius: 10px; display: inline-block;">
+                <span style="color: #4CAF50; font-weight: bold; font-size: 1.2rem;">✓ Набор открыт</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <p style="font-size: 1.2rem; line-height: 1.8; max-width: 900px; margin: 0 auto; text-align: center;">
+            Военная полиция Amazinh RP приглашает игроков, которые хотят не просто носить форму, а реально влиять на порядок в городе. Мы ищем не идеальных стрелков, а ответственных людей: готовых учиться, работать в команде и держать слово.
+        </p>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Кого мы ждём</h2>
+        <ul class="requirements-list">
+            <li>Возраст от 16 лет (игровой персонаж — от 21 года).</li>
+            <li>Адекватное поведение и уважение к другим игрокам.</li>
+            <li>Стабильный онлайн не менее 2–3 часов в день.</li>
+            <li>Рабочий микрофон и установленный Discord.</li>
+            <li>Знание базовых правил Amazinh RP.</li>
+            <li>Отсутствие серьёзных нарушений за последние 30 дней.</li>
+        </ul>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Как проходит набор</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Заявка</h3>
+                <p>Заполняешь форму на сайте. Мы проверяем данные и связываемся с тобой в Discord.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Собеседование</h3>
+                <p>Короткий разговор с офицером отдела кадров: мотивация, знание правил, адекватность.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Академия</h3>
+                <p>Неделя обучения: устав, законы, строевая, тактика задержания и стрельба.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Стажировка</h3>
+                <p>Выход на маршрут с наставником. После аттестации — нашивка и полноценная служба.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Подать заявку</h2>
+        <form id="recruitmentForm" onsubmit="handleRecruitmentForm(event)" style="max-width: 600px; margin: 0 auto; background: var(--secondary-color); padding: 2rem; border-radius: 10px;">
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Имя и фамилия *</label>
+                <input type="text" id="name" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-dark); color: var(--text-light); font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Возраст *</label>
+                <input type="number" id="age" min="16" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-dark); color: var(--text-light); font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Discord *</label>
+                <input type="text" id="discord" placeholder="username#1234" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-dark); color: var(--text-light); font-size: 1rem;">
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Опыт в RP</label>
+                <textarea id="experience" rows="4" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-dark); color: var(--text-light); font-size: 1rem; resize: vertical;"></textarea>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Почему хотите в ВП? *</label>
+                <textarea id="motivation" rows="4" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 5px; background: var(--bg-dark); color: var(--text-light); font-size: 1rem; resize: vertical;"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+        </form>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Частые вопросы</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Нужен ли опыт в военной полиции?</span>
+                <span style="font-size: 1.5rem;">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Нет. Базовым навыкам мы обучаем в академии. Опыт в силовых структурах — плюс, но не обязательное условие.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Сколько длится обучение?</span>
+                <span style="font-size: 1.5rem;">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Обычно 5–7 дней. Срок зависит от твоей активности и результатов промежуточных проверок.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Можно ли совмещать службу с другой фракцией?</span>
+                <span style="font-size: 1.5rem;">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Нет. Военная полиция требует полной занятости персонажа. Совмещение с другой силовой структурой запрещено.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Что если заявку отклонили?</span>
+                <span style="font-size: 1.5rem;">+</span>
+            </div>
+            <div class="faq-answer">
+                <p>Ты можешь подать повторную заявку не раньше чем через 14 дней. За это время стоит подтянуть знание правил и онлайн.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Военная полиция</h3>
+                    <p>Аmazinh RP - игровой проект</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="about.html">О подразделении</a></li>
+                        <li><a href="staff.html">Личный состав</a></li>
+                        <li><a href="rules.html">Устав</a></li>
+                        <li><a href="recruitment.html">Набор</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="contacts.html">Discord</a></li>
+                        <li><a href="contacts.html">Telegram</a></li>
+                        <li><a href="contacts.html">ВКонтакте</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Военная полиция Amazinh RP. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

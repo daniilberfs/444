@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости | Военная полиция Amazinh RP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">⚔️ Военная полиция</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="staff.html">Состав</a></li>
+                <li><a href="rules.html">Устав</a></li>
+                <li><a href="laws.html">Законы</a></li>
+                <li><a href="recruitment.html">Набор</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh;">
+        <div class="hero-content container">
+            <h1>Пресс-центр</h1>
+            <p>Сводки и объявления</p>
+            <p style="font-size: 1.1rem; margin-top: 1rem;">Оперативные сводки, приказы и события из жизни подразделения.</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div id="newsContainer"></div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Военная полиция</h3>
+                    <p>Аmazinh RP - игровой проект</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="about.html">О подразделении</a></li>
+                        <li><a href="staff.html">Личный состав</a></li>
+                        <li><a href="rules.html">Устав</a></li>
+                        <li><a href="recruitment.html">Набор</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="contacts.html">Discord</a></li>
+                        <li><a href="contacts.html">Telegram</a></li>
+                        <li><a href="contacts.html">ВКонтакте</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Военная полиция Amazinh RP. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Загрузка новостей на странице новостей
+        document.addEventListener('DOMContentLoaded', function() {
+            const newsContainer = document.getElementById('newsContainer');
+            const news = JSON.parse(localStorage.getItem('news') || '[]');
+            
+            if (news.length === 0) {
+                newsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 4rem 2rem; background: var(--secondary-color); border-radius: 10px;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">📰</div>
+                        <h2 style="margin-bottom: 1rem;">Новостей пока нет</h2>
+                        <p style="opacity: 0.8; font-size: 1.1rem;">Первые сводки и объявления появятся здесь совсем скоро.</p>
+                    </div>
+                `;
+            } else {
+                newsContainer.innerHTML = news.map(item => `
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">${item.title}</h3>
+                        <p style="margin-bottom: 1rem;">${item.content}</p>
+                        <small style="opacity: 0.7;">📅 ${item.date}</small>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

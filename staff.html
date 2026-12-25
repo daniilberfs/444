@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный состав | Военная полиция Amazinh RP</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">⚔️ Военная полиция</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="staff.html">Состав</a></li>
+                <li><a href="rules.html">Устав</a></li>
+                <li><a href="laws.html">Законы</a></li>
+                <li><a href="recruitment.html">Набор</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh;">
+        <div class="hero-content container">
+            <h1>Личный состав</h1>
+            <p>Командиры, оперативники и патрульные, которые каждый день выходят на смену.</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Структура подразделений</h2>
+        <p class="section-subtitle">Нажмите на подразделение, чтобы показать сотрудников этой службы.</p>
+        
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <button class="btn btn-primary" onclick="filterStaff('all')">Показать всех</button>
+            <button class="btn btn-secondary" onclick="filterStaff('command')">Командование</button>
+            <button class="btn btn-secondary" onclick="filterStaff('uc')">Учебный центр</button>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="staff-grid">
+            <div class="staff-card" data-department="command">
+                <div class="staff-avatar">АБ</div>
+                <div class="staff-name">Алексей Байкалов</div>
+                <div class="staff-rank">Майор</div>
+                <div class="staff-callsign">Позывной «Анвар»</div>
+                <p style="margin-top: 1rem; opacity: 0.8;">Командир ВП</p>
+            </div>
+            
+            <div class="staff-card" data-department="command">
+                <div class="staff-avatar">ТП</div>
+                <div class="staff-name">Тесс Пеарл</div>
+                <div class="staff-rank">Майор</div>
+                <div class="staff-callsign">Позывной «Юстиция»</div>
+                <p style="margin-top: 1rem; opacity: 0.8;">Зам.ком. ВП</p>
+            </div>
+            
+            <div class="staff-card" data-department="uc">
+                <div class="staff-avatar">СГ</div>
+                <div class="staff-name">Станислав Гетман</div>
+                <div class="staff-rank">Капитан</div>
+                <div class="staff-callsign">Позывной «Рать»</div>
+                <p style="margin-top: 1rem; opacity: 0.8;">Начальник УЦ</p>
+            </div>
+            
+            <div class="staff-card" data-department="uc">
+                <div class="staff-avatar">МЛ</div>
+                <div class="staff-name">Макс Лабанов</div>
+                <div class="staff-rank">Старший Лейтенант</div>
+                <div class="staff-callsign">Позывной «Надзиратель»</div>
+                <p style="margin-top: 1rem; opacity: 0.8;">Инструктор УЦ</p>
+            </div>
+            
+            <div class="staff-card" data-department="uc">
+                <div class="staff-avatar">ПЛ</div>
+                <div class="staff-name">Павел Лисов</div>
+                <div class="staff-rank">Старший прапорщик</div>
+                <div class="staff-callsign">Позывной «Оса»</div>
+                <p style="margin-top: 1rem; opacity: 0.8;">Инструктор</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Военная полиция</h3>
+                    <p>Аmazinh RP - игровой проект</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="about.html">О подразделении</a></li>
+                        <li><a href="staff.html">Личный состав</a></li>
+                        <li><a href="rules.html">Устав</a></li>
+                        <li><a href="recruitment.html">Набор</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="contacts.html">Discord</a></li>
+                        <li><a href="contacts.html">Telegram</a></li>
+                        <li><a href="contacts.html">ВКонтакте</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Военная полиция Amazinh RP. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
