@@ -74,27 +74,34 @@
 
     <script src="js/main.js"></script>
     <script>
-        // Загрузка новостей на странице новостей
-        document.addEventListener('DOMContentLoaded', function() {
+        // Загрузка новостей из API
+        document.addEventListener('DOMContentLoaded', async function() {
             const newsContainer = document.getElementById('newsContainer');
-            const news = JSON.parse(localStorage.getItem('news') || '[]');
             
-            if (news.length === 0) {
-                newsContainer.innerHTML = `
-                    <div style="text-align: center; padding: 4rem 2rem; background: var(--secondary-color); border-radius: 10px;">
-                        <div style="font-size: 4rem; margin-bottom: 1rem;">📰</div>
-                        <h2 style="margin-bottom: 1rem;">Новостей пока нет</h2>
-                        <p style="opacity: 0.8; font-size: 1.1rem;">Первые сводки и объявления появятся здесь совсем скоро.</p>
-                    </div>
-                `;
-            } else {
-                newsContainer.innerHTML = news.map(item => `
-                    <div class="card" style="margin-bottom: 2rem;">
-                        <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">${item.title}</h3>
-                        <p style="margin-bottom: 1rem;">${item.content}</p>
-                        <small style="opacity: 0.7;">📅 ${item.date}</small>
-                    </div>
-                `).join('');
+            try {
+                const response = await fetch('/api/news');
+                const news = await response.json();
+                
+                if (news.length === 0) {
+                    newsContainer.innerHTML = `
+                        <div style="text-align: center; padding: 4rem 2rem; background: var(--secondary-color); border-radius: 10px;">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">📰</div>
+                            <h2 style="margin-bottom: 1rem;">Новостей пока нет</h2>
+                            <p style="opacity: 0.8; font-size: 1.1rem;">Первые сводки и объявления появятся здесь совсем скоро.</p>
+                        </div>
+                    `;
+                } else {
+                    newsContainer.innerHTML = news.map(item => `
+                        <div class="card" style="margin-bottom: 2rem;">
+                            <h3 style="color: var(--accent-color); margin-bottom: 0.5rem;">${item.title}</h3>
+                            <p style="margin-bottom: 1rem;">${item.content}</p>
+                            <small style="opacity: 0.7;">📅 ${item.date}</small>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки новостей:', error);
+                newsContainer.innerHTML = '<p>Ошибка загрузки новостей</p>';
             }
         });
     </script>
